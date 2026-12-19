@@ -16,7 +16,6 @@ SRC = ROOT / "src"
 SITE = "https://fishtankcoach.com"
 NAME = "Fish Tank Coach"
 EMAIL = "hello@fishtankcoach.com"
-WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL
 
 LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#86e3d3"/>'
         '<path d="M8 21c4-6 10-8 16-5l6-5v18l-6-5c-6 3-12 1-16-3z" fill="#0a251d"/>'
@@ -42,14 +41,10 @@ def parse(path):
     meta["body"] = text[m.end():]
     return meta
 
-def waitlist(source):
-    return f'''<form class="wl" data-source="{esc(source)}" novalidate>
-  <label class="skip" for="wl-{esc(source)}">Email address</label>
-  <input id="wl-{esc(source)}" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
-  <button class="btn" type="submit">Join the waitlist</button>
-</form>
-<p class="wl-msg" role="status" aria-live="polite"></p>'''
+def follow(where):
+    """Big social buttons. `where` is just a label for styling hooks."""
+    btns = "".join(f'<a class="btn follow-btn" href="{u}" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{n}</a>' for n, (u, p) in ICONS.items())
+    return f'<div class="follow follow-{esc(where)}">{btns}</div>'
 
 def header():
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -59,7 +54,7 @@ def header():
     <a href="/#features">Features</a>
     <a href="/guides/">Care guides</a>
     <a href="/#faq">FAQ</a>
-    <a class="btn small" href="/#waitlist">Get early access</a>
+    <a class="btn small" href="/#follow">Follow along</a>
   </nav>
 </div></header>'''
 
@@ -79,36 +74,19 @@ def footer():
   </ul></div>
   <div><h4>Company</h4><ul>
     <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-    <li><a href="/#waitlist">Join the waitlist</a></li>
+    <li><a href="/#follow">Follow along</a></li>
     <li><a href="/privacy/">Privacy policy</a></li>
   </ul></div>
   <p class="fine">© {year} {NAME}, a Cosmic Fin Studios product. Care guides are general information; for anything risky, ask your local fish shop or an aquatic vet.</p>
 </div></footer>'''
-
-SCRIPT = f'''<script>
-document.querySelectorAll("form.wl").forEach(function(f){{
-  f.addEventListener("submit",function(e){{
-    e.preventDefault();
-    var msg=f.nextElementSibling, em=f.querySelector("input[type=email]"), btn=f.querySelector("button");
-    if(!em.value||!em.checkValidity()){{msg.className="wl-msg err";msg.textContent="Please enter a valid email address.";em.focus();return;}}
-    if(f.querySelector(".hp").value){{return;}}
-    btn.disabled=true;msg.className="wl-msg";msg.textContent="Adding you…";
-    fetch("{WAITLIST_ENDPOINT}",{{method:"POST",headers:{{"Content-Type":"application/json",Accept:"application/json"}},
-      body:JSON.stringify({{email:em.value,source:f.dataset.source,page:location.pathname,_subject:"New Fish Tank Coach waitlist signup",_template:"table"}})}})
-    .then(function(r){{return r.json().then(function(j){{if(!r.ok||j.success==="false"||j.success===false)throw 0;}});}})
-    .then(function(){{msg.className="wl-msg ok";msg.textContent="You're on the list. We'll email you when the app is ready.";f.reset();}})
-    .catch(function(){{msg.className="wl-msg err";msg.innerHTML='Something went wrong. Email us at <a href="mailto:{EMAIL}">{EMAIL}</a> and we\\'ll add you.';}})
-    .finally(function(){{btn.disabled=false;}});
-  }});
-}});
-</script>'''
 
 def page(meta, url, extra_head=""):
     title = meta["title"]
     full_title = title if NAME in title else f"{title} | {NAME}"
     desc = meta.get("description", "")
     body = meta["body"]
-    body = body.replace("{{waitlist:hero}}", waitlist("hero")).replace("{{waitlist:footer}}", waitlist("footer")).replace("{{waitlist:guide}}", waitlist("guide"))
+    for k in ("hero", "footer", "guide"):
+        body = body.replace("{{follow:" + k + "}}", follow(k))
     return f'''<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -138,7 +116,6 @@ def page(meta, url, extra_head=""):
 {body}
 </main>
 {footer()}
-{SCRIPT}
 </body>
 </html>
 '''
@@ -152,8 +129,8 @@ def guide_body(g):
 {g["body"]}
 <aside class="appcta">
   <h3>Let the app tell you what to do today</h3>
-  <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. Join the waitlist for early access in Australia.</p>
-  {{{{waitlist:guide}}}}
+  <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. Follow along for the launch in Australia.</p>
+  {{{{follow:guide}}}}
 </aside>
 </div></article>'''
 
