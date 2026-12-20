@@ -75,6 +75,7 @@ def footer():
   </ul></div>
   <div><h4>Company</h4><ul>
     <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+    <li><a href="/support/">Support</a></li>
     <li><a href="/#follow">Follow along</a></li>
     <li><a href="/privacy/">Privacy policy</a></li>
   </ul></div>
