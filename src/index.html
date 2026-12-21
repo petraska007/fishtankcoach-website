@@ -11,23 +11,51 @@ description: Fish Tank Coach tells you what to do for your aquarium today, fresh
     {{follow:hero}}
     <p class="note">Follow @fishtankcoach for fishkeeping tips and app updates. We'll announce the launch there first. Free for one tank, coming to the App Store and Google Play in Australia first.</p>
   </div>
-  <div class="phone" aria-label="Preview of the Fish Tank Coach app">
+  <div class="phone" id="demo" data-setup="0" aria-label="Preview of the Fish Tank Coach app">
+    <div class="tank">
+      <canvas role="img" aria-label="A live aquarium, drawn the way the app shows your tank"></canvas>
+      <div class="set" data-s="0"><div class="tank-lab"><b>Lounge</b><span>60 litres, planted community</span></div><div class="tank-lab r"><b>Water change Saturday</b><span>22 fish</span></div></div>
+      <div class="set" data-s="1"><div class="tank-lab"><b>Desk betta</b><span>40 litres, betta tank</span></div><div class="tank-lab r"><b>All is well</b><span>13 fish</span></div></div>
+      <div class="set" data-s="2"><div class="tank-lab"><b>Goldies</b><span>120 litres, coldwater</span></div><div class="tank-lab r"><b>Water change today</b><span>3 fish</span></div></div>
+      <div class="set" data-s="3"><div class="tank-lab"><b>Malawi</b><span>240 litres, African cichlids</span></div><div class="tank-lab r"><b>Water change Sunday</b><span>14 fish</span></div></div>
+      <div class="set" data-s="4"><div class="tank-lab"><b>Reef</b><span>100 litres, hard coral reef</span></div><div class="tank-lab r"><b>Test alkalinity today</b><span>4 fish, 6 corals</span></div></div>
+      <button class="tank-next" type="button" aria-label="Show another example tank" title="Show another tank"></button>
+    </div>
+    <script>(function(){var n=5,d=document.getElementById("demo"),i;try{var v=localStorage.getItem("ftc-tank");i=v===null?Math.floor(Math.random()*n):(+v+1)%n;if(isNaN(i))i=0;localStorage.setItem("ftc-tank",i)}catch(e){i=Math.floor(Math.random()*n)}d.dataset.setup=i})()</script>
     <div class="ph-h">Today</div>
-    <div class="ph-s">60 L tropical community · Day 19 of cycling</div>
-    <div class="card">
-      <div class="todo done"><i></i><span>Test ammonia and nitrite</span></div>
+    <div class="set" data-s="0">
+      <div class="card"><div class="todo done"><i></i><span>Test ammonia and nitrite</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Change about a quarter of the water. Nitrate is up to 30.</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Feed a small pinch once today. Skip tomorrow if food is left over.</span></div></div>
+      <div class="card"><div class="chips"><div><b>0</b>Ammonia</div><div><b>0</b>Nitrite</div><div><b>30</b>Nitrate</div></div></div>
     </div>
-    <div class="card">
-      <div class="todo"><i></i><span>Dose ammonia back up to 2 ppm. Nitrite is falling, you're close.</span></div>
+    <div class="set" data-s="1">
+      <div class="card"><div class="todo done"><i></i><span>Feed the betta 2 or 3 pellets</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Top up what's evaporated with dechlorinated water</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>The heater is holding 26 °C. Bettas like it warm.</span></div></div>
+      <div class="card"><div class="chips"><div><b>0</b>Ammonia</div><div><b>0</b>Nitrite</div><div><b>26°</b>Temp</div></div></div>
     </div>
-    <div class="card">
-      <div class="todo"><i></i><span>Hold off buying fish until nitrite reads 0 two days running</span></div>
+    <div class="set" data-s="2">
+      <div class="card"><div class="todo done"><i></i><span>Rinse the filter sponge in old tank water</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Change about 30% of the water. Goldfish make a lot of waste.</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>No heater needed. 20 °C is just right.</span></div></div>
+      <div class="card"><div class="chips"><div><b>0</b>Ammonia</div><div><b>0</b>Nitrite</div><div><b>25</b>Nitrate</div></div></div>
     </div>
-    <div class="card">
-      <div class="chips"><div><b>0.25</b>Ammonia</div><div><b>0.5</b>Nitrite</div><div><b>20</b>Nitrate</div></div>
+    <div class="set" data-s="3">
+      <div class="card"><div class="todo done"><i></i><span>Test pH and KH</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>pH is 8.2, right for Malawi cichlids. No change needed.</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Feed a spirulina-based food today. Most mbuna need their greens.</span></div></div>
+      <div class="card"><div class="chips"><div><b>8.2</b>pH</div><div><b>10</b>KH</div><div><b>15</b>Nitrate</div></div></div>
     </div>
-    <div class="card" style="font-size:.85rem">Cycling progress<div class="bar"><span></span></div></div>
+    <div class="set" data-s="4">
+      <div class="card"><div class="todo done"><i></i><span>Top up with fresh RO water, not salt water</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Test alkalinity. It's been 3 days and your hard corals use it up.</span></div></div>
+      <div class="card"><div class="todo"><i></i><span>Salinity is 1.025, right on target.</span></div></div>
+      <div class="card"><div class="chips"><div><b>8.3</b>Alk dKH</div><div><b>420</b>Calcium</div><div><b>1.025</b>Salinity</div></div></div>
+    </div>
   </div>
+  <script src="/assets/tank-art.js" defer></script>
+  <script src="/assets/tank.js" defer></script>
 </div></section>
 
 <section id="features" class="alt"><div class="wrap">
