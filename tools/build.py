@@ -17,6 +17,21 @@ SITE = "https://fishtankcoach.com"
 NAME = "Fish Tank Coach"
 EMAIL = "hello@fishtankcoach.com"
 
+# Visit counter: GoatCounter (free, no cookies, no personal data).
+# Stats live at https://<code>.goatcounter.com; set to "" to turn it off.
+GOATCOUNTER = "fishtankcoach"
+
+# Store buttons appear on the site once these are filled in at launch.
+# Apple: the numeric id from the App Store URL (apps.apple.com/app/id<ID>) and
+# the provider token (App Store Connect > Analytics > Acquisition > Campaigns >
+# Generate a Campaign Link, the "pt" value). Without the token Apple can't
+# credit installs to the campaign, but the button still works.
+APP_STORE_ID = ""
+APPLE_PROVIDER_TOKEN = ""
+# Google: the package name, e.g. "com.fishtankcoach.app". UTM tags in the
+# referrer show up in Play Console > Statistics/Store analysis by utm_source.
+PLAY_PACKAGE = ""
+
 LOGO = '<img src="/assets/icon-180.png" alt="" width="34" height="34">'
 
 ICONS = {
@@ -38,10 +53,41 @@ def parse(path):
     meta["body"] = text[m.end():]
     return meta
 
+def track(event, title):
+    """Attributes that make GoatCounter count a click as an event."""
+    if not GOATCOUNTER:
+        return ""
+    return f' data-goatcounter-click="{esc(event)}" data-goatcounter-title="{esc(title)}"'
+
 def follow(where):
-    """Big social buttons. `where` is just a label for styling hooks."""
-    btns = "".join(f'<a class="btn follow-btn" href="{u}" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{n}</a>' for n, (u, p) in ICONS.items())
+    """Big social buttons. `where` names the spot on the page, for styling and click counts."""
+    btns = "".join(f'<a class="btn follow-btn" href="{u}" rel="me noopener" target="_blank"{track(f"follow-{n.lower()}-{where}", f"Follow on {n} ({where})")}><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>{n}</a>' for n, (u, p) in ICONS.items())
     return f'<div class="follow follow-{esc(where)}">{btns}</div>'
+
+def app_store_url(where):
+    url = f"https://apps.apple.com/app/id{APP_STORE_ID}"
+    if APPLE_PROVIDER_TOKEN:
+        url += f"?pt={APPLE_PROVIDER_TOKEN}&ct=website-{where}&mt=8"
+    return url
+
+def play_url(where):
+    ref = f"utm_source%3Dfishtankcoach.com%26utm_medium%3Dwebsite%26utm_campaign%3D{where}"
+    return f"https://play.google.com/store/apps/details?id={PLAY_PACKAGE}&referrer={ref}"
+
+def store(where):
+    """App Store and Google Play buttons, tagged with where on the site they were clicked.
+    Empty until APP_STORE_ID / PLAY_PACKAGE are set at launch."""
+    btns = ""
+    if APP_STORE_ID:
+        btns += f'<a class="btn store-btn" href="{esc(app_store_url(where))}" rel="noopener"{track(f"store-ios-{where}", f"App Store ({where})")}>Download on the App Store</a>'
+    if PLAY_PACKAGE:
+        btns += f'<a class="btn store-btn" href="{esc(play_url(where))}" rel="noopener"{track(f"store-android-{where}", f"Google Play ({where})")}>Get it on Google Play</a>'
+    return f'<div class="follow store store-{esc(where)}">{btns}</div>' if btns else ""
+
+def counter():
+    if not GOATCOUNTER:
+        return ""
+    return f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
 
 def header():
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -57,7 +103,7 @@ def header():
 </div></header>'''
 
 def footer():
-    soc = "".join(f'<a href="{u}" aria-label="{n}" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24">{p}</svg></a>' for n, (u, p) in ICONS.items())
+    soc = "".join(f'<a href="{u}" aria-label="{n}" rel="me noopener" target="_blank"{track(f"follow-{n.lower()}-footer-icon", f"Follow on {n} (footer icon)")}><svg viewBox="0 0 24 24">{p}</svg></a>' for n, (u, p) in ICONS.items())
     year = datetime.date.today().year
     return f'''<footer><div class="wrap">
   <div>
@@ -86,6 +132,7 @@ def page(meta, url, extra_head=""):
     body = meta["body"]
     for k in ("hero", "footer", "guide"):
         body = body.replace("{{follow:" + k + "}}", follow(k))
+        body = body.replace("{{store:" + k + "}}", store(k))
     return f'''<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -123,7 +170,7 @@ document.querySelector(".theme").addEventListener("click",function(){{
   r.dataset.theme=next;try{{localStorage.setItem("theme",next)}}catch(e){{}}
 }});
 </script>
-</body>
+{counter()}</body>
 </html>
 '''
 
@@ -137,6 +184,7 @@ def guide_body(g):
 <aside class="appcta">
   <h3>Let the app tell you what to do today</h3>
   <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. Follow along for the launch.</p>
+  {{{{store:guide}}}}
   {{{{follow:guide}}}}
 </aside>
 </div></article>'''
