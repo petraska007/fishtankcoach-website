@@ -62,7 +62,7 @@ def footer():
     return f'''<footer><div class="wrap">
   <div>
     <a class="brand" href="/">{LOGO}<span>{NAME}</span></a>
-    <p style="margin-top:12px;max-width:30em">A daily coach for your home aquarium. Coming first to Australia on the App Store and Google Play.</p>
+    <p style="margin-top:12px;max-width:30em">A daily coach for your home aquarium. Coming soon to the App Store and Google Play.</p>
     <div class="social">{soc}</div>
   </div>
   <div><h4>Learn</h4><ul>
@@ -136,7 +136,7 @@ def guide_body(g):
 {g["body"]}
 <aside class="appcta">
   <h3>Let the app tell you what to do today</h3>
-  <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. Follow along for the launch in Australia.</p>
+  <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. Follow along for the launch.</p>
   {{{{follow:guide}}}}
 </aside>
 </div></article>'''
