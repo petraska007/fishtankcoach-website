@@ -165,7 +165,7 @@ def main():
     guides = []
     for p in sorted((SRC / "guides").glob("*.html")):
         g = parse(p); g["slug"] = p.stem; guides.append(g)
-    guides.sort(key=lambda g: (g.get("order", "50"), g["date"]), reverse=False)
+    guides.sort(key=lambda g: (int(g.get("order", "50")), g["date"]))
     cards = "\n".join(guide_card(g) for g in guides)
 
     urls = []
