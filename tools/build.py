@@ -17,10 +17,7 @@ SITE = "https://fishtankcoach.com"
 NAME = "Fish Tank Coach"
 EMAIL = "hello@fishtankcoach.com"
 
-LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c7067"/>'
-        '<path d="M8 21c4-6 10-8 16-5l6-5v18l-6-5c-6 3-12 1-16-3z" fill="#ffffff"/>'
-        '<circle cx="14.5" cy="19.5" r="1.6" fill="#0c7067"/>'
-        '<path d="M6 32c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5 3 1.5 6 1.5" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>')
+LOGO = '<img src="/assets/icon-180.png" alt="" width="34" height="34">'
 
 ICONS = {
  "TikTok": ("https://www.tiktok.com/@fishtankcoach", '<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>'),
