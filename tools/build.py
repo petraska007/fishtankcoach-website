@@ -31,6 +31,9 @@ APPLE_PROVIDER_TOKEN = ""
 # Google: the package name, e.g. "com.fishtankcoach.app". UTM tags in the
 # referrer show up in Play Console > Statistics/Store analysis by utm_source.
 PLAY_PACKAGE = ""
+# The site switches from "coming soon" to "download" wording once both stores are filled in.
+# In the pages, {{soon:before launch||after launch}} picks one of the two texts.
+LAUNCHED = bool(APP_STORE_ID and PLAY_PACKAGE)
 
 LOGO = '<img src="/assets/icon-180.png" alt="" width="34" height="34">'
 
@@ -58,6 +61,10 @@ def track(event, title):
     if not GOATCOUNTER:
         return ""
     return f' data-goatcounter-click="{esc(event)}" data-goatcounter-title="{esc(title)}"'
+
+def launch_text(html):
+    """Swaps every {{soon:before||after}} for the text that fits: before or after launch."""
+    return re.sub(r"\{\{soon:(.*?)\|\|(.*?)\}\}", lambda m: m.group(2 if LAUNCHED else 1), html, flags=re.S)
 
 def follow(where):
     """Big social buttons. `where` names the spot on the page, for styling and click counts."""
@@ -108,7 +115,7 @@ def footer():
     return f'''<footer><div class="wrap">
   <div>
     <a class="brand" href="/">{LOGO}<span>{NAME}</span></a>
-    <p style="margin-top:12px;max-width:30em">A daily coach for your home aquarium. Coming soon to the App Store and Google Play.</p>
+    <p style="margin-top:12px;max-width:30em">A daily coach for your home aquarium. {{{{soon:Coming soon to the App Store and Google Play.||Free on the App Store and Google Play.}}}}</p>
     <div class="social">{soc}</div>
   </div>
   <div><h4>Learn</h4><ul>
@@ -183,7 +190,7 @@ def guide_body(g):
 {g["body"]}
 <aside class="appcta">
   <h3>Let the app tell you what to do today</h3>
-  <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. Follow along for the launch.</p>
+  <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. {{{{soon:Follow along for the launch.||Free on iPhone and Android.}}}}</p>
   {{{{store:guide}}}}
   {{{{follow:guide}}}}
 </aside>
@@ -205,7 +212,7 @@ def write(url, content):
     out = ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
     if url.endswith(".html"): out = ROOT / url.strip("/")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(content, encoding="utf-8")
+    out.write_text(launch_text(content), encoding="utf-8")
 
 def main():
     guides = []
