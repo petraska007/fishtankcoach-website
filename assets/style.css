@@ -57,6 +57,23 @@ p{margin:0 0 1em}
 .phone{background:var(--deep);border:10px solid var(--frame);border-radius:42px;padding:22px 18px;box-shadow:0 30px 70px var(--shadow);max-width:340px;justify-self:center;width:100%}
 .phone .ph-h{font:700 1.35rem var(--head);margin-bottom:2px}
 .phone .ph-s{color:var(--soft);font-size:.85rem;margin-bottom:14px}
+/* live tank at the top of the phone, drawn by assets/tank.js */
+.phone .tank{position:relative;height:250px;margin:-22px -18px 16px;border-radius:32px 32px 0 0;overflow:hidden;background:linear-gradient(#58c0ae,#1f8580 55%,#0d4b4b)}
+#demo[data-setup="1"] .tank{background:linear-gradient(#b98536,#7d5524 55%,#3c2a17)}
+#demo[data-setup="2"] .tank{background:linear-gradient(#93d3c2,#3e9a8c 55%,#1a554d)}
+#demo[data-setup="3"] .tank{background:linear-gradient(#64b9d9,#2a7fa8 55%,#0f3d5a)}
+#demo[data-setup="4"] .tank{background:linear-gradient(#4cb6e6,#1a6fb0 55%,#0a2e5e)}
+.phone .tank canvas{display:block;width:100%;height:100%}
+.tank-lab{position:absolute;top:16px;left:16px;max-width:52%;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);line-height:1.2;pointer-events:none}
+.tank-lab b{display:block;font:700 1.1rem var(--head)}
+.tank-lab span{font-size:.78rem}
+.tank-lab.r{left:auto;right:16px;max-width:44%;text-align:right}
+.tank-lab.r b{font-size:.92rem}
+.tank-next{position:absolute;inset:0;width:100%;background:none;border:0;padding:0;cursor:pointer;border-radius:inherit}
+.tank-next:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+#demo .set{display:none}
+#demo[data-setup="0"] .set[data-s="0"],#demo[data-setup="1"] .set[data-s="1"],#demo[data-setup="2"] .set[data-s="2"],#demo[data-setup="3"] .set[data-s="3"],#demo[data-setup="4"] .set[data-s="4"]{display:block}
+@media (max-width:880px){.phone .tank{height:220px}}
 .card{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .todo{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
 .todo i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--aqua);margin-top:2px}
