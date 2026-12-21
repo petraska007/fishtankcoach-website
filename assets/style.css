@@ -27,7 +27,7 @@ p{margin:0 0 1em}
 .top{position:sticky;top:0;z-index:5;background:var(--header);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:700 1.2rem var(--head);color:var(--ink);text-decoration:none}
-.brand svg{width:34px;height:34px}
+.brand img{width:34px;height:34px;border-radius:8px}
 .nav{display:flex;gap:22px;align-items:center}
 .nav a{color:var(--soft);text-decoration:none;font-weight:500}
 .nav a:hover{color:var(--aqua-dk)}
