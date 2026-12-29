@@ -35,6 +35,12 @@ PLAY_PACKAGE = ""
 # In the pages, {{soon:before launch||after launch}} picks one of the two texts.
 LAUNCHED = bool(APP_STORE_ID and PLAY_PACKAGE)
 
+# Guides that were taken down. Their old addresses send people on, so links and search results don't break.
+MOVED = {
+    "/guides/fish-tank-power-cut/": "/guides/",
+    "/guides/fish-tank-care-when-on-holiday/": "/guides/",
+}
+
 LOGO = '<img src="/assets/icon-180.png" alt="" width="34" height="34">'
 
 ICONS = {
@@ -215,6 +221,19 @@ def write(url, content):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(launch_text(content), encoding="utf-8")
 
+def moved_page(to):
+    return f'''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>This guide has been taken down | {NAME}</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={to}">
+</head>
+<body><p>This guide has been taken down. <a href="{to}">See all care guides</a></p></body>
+</html>
+'''
+
 def main():
     guides = []
     for p in sorted((SRC / "guides").glob("*.html")):
@@ -243,6 +262,9 @@ def main():
         write(url, page(meta, url, extra))
         if meta.get("sitemap", "yes") == "yes":
             urls.append((url, meta.get("date", datetime.date.today().isoformat())))
+
+    for old, to in MOVED.items():
+        write(old, moved_page(to))
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in sorted(urls):
