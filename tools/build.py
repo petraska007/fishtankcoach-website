@@ -130,7 +130,7 @@ def footer():
     <li><a href="/privacy/">Privacy policy</a></li>
     <li><a href="/terms/">Terms of use</a></li>
   </ul></div>
-  <p class="fine">© {year} {NAME}, a Cosmic Fin Studios product. The app and care guides give general information. If fish are sick or a reading worries you, ask your local fish shop or an aquatic vet. See our <a href="/terms/">terms of use</a>.</p>
+  <p class="fine">© {year} {NAME}. The app and care guides give general information. If fish are sick or a reading worries you, ask your local fish shop or an aquatic vet. See our <a href="/terms/">terms of use</a>.</p>
 </div></footer>'''
 
 def page(meta, url, extra_head=""):
