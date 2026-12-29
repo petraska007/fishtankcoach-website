@@ -129,7 +129,7 @@ def footer():
     <li><a href="/#follow">Follow along</a></li>
     <li><a href="/privacy/">Privacy policy</a></li>
   </ul></div>
-  <p class="fine">© {year} {NAME}, a Cosmic Fin Studios product. Care guides are general information; for anything risky, ask your local fish shop or an aquatic vet.</p>
+  <p class="fine">© {year} {NAME}, a Cosmic Fin Studios product. The app and care guides give general information. If fish are sick or a reading worries you, ask your local fish shop or an aquatic vet.</p>
 </div></footer>'''
 
 def page(meta, url, extra_head=""):
@@ -189,7 +189,7 @@ def guide_body(g):
 <p class="meta">{esc(g.get("read","5 min read"))} · Updated {date}</p>
 {g["body"]}
 <aside class="appcta">
-  <h3>Let the app tell you what to do today</h3>
+  <h3>See what's due for your tank today</h3>
   <p class="note" style="margin:0">Fish Tank Coach turns your water tests, tank type and fish into a short daily to-do list. {{{{soon:Follow along for the launch.||Free on iPhone and Android.}}}}</p>
   {{{{store:guide}}}}
   {{{{follow:guide}}}}
